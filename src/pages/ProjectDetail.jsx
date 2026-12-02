@@ -1,56 +1,91 @@
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { projects } from "../data";
+import { useFetch } from "../hooks/useFetch";
+import { GITHUB_API, GITHUB_USER, repoNotes } from "../data";
+import { ErrorBox, LanguageBadge, Spinner, formatDate } from "../components";
 
 export default function ProjectDetail() {
-  const { id } = useParams(); // a string, e.g. "3"
+  const { name } = useParams(); // the repo name from /projects/:name
   const navigate = useNavigate();
   const location = useLocation();
-  const project = projects.find((p) => p.id === Number(id));
 
-  // Go back one page; if this page was opened directly, go to the list instead
+  const repoUrl = `${GITHUB_API}/repos/${GITHUB_USER}/${name}`;
+  const repo = useFetch(repoUrl);
+  const commits = useFetch(`${repoUrl}/commits?per_page=3`);
+
   function goBack() {
     if (location.key === "default") navigate("/projects");
     else navigate(-1);
   }
 
-  if (!project) {
+  if (repo.loading) {
+    return <div className="page narrow"><Spinner label={`Loading ${name} from GitHub…`} /></div>;
+  }
+
+  if (repo.error) {
     return (
       <div className="page narrow center">
-        <h1 className="page-title">Project not found</h1>
-        <p className="lead">There is no project with id "{id}".</p>
+        <h1 className="page-title">{repo.error.status === 404 ? "Repo not found" : "Couldn't load this repo"}</h1>
+        <p className="lead">
+          {repo.error.status === 404 ? `I don't have a repo called "${name}".` : repo.error.message}
+        </p>
         <Link to="/projects" className="button primary">All projects</Link>
       </div>
     );
   }
 
-  const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const r = repo.data;
+  const live = r.homepage || (r.has_pages ? `https://${GITHUB_USER}.github.io/${r.name}/` : null);
 
   return (
     <div className="page narrow">
       <button type="button" className="back" onClick={goBack}>← Back</button>
       <article className="detail">
-        <p className="eyebrow">{project.course}</p>
-        <h1>{project.title}</h1>
-        <p className="lead">{project.description}</p>
-        <ul className="tech">
-          {project.tech.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <p className="eyebrow">GitHub repository</p>
+        <h1>{r.name}</h1>
+        <p className="lead">{r.description || repoNotes[r.name] || "No description yet."}</p>
+
+        <dl className="facts">
+          <div><dt>Language</dt><dd><LanguageBadge language={r.language} /></dd></div>
+          <div><dt>Stars</dt><dd>★ {r.stargazers_count}</dd></div>
+          <div><dt>Forks</dt><dd>⑂ {r.forks_count}</dd></div>
+          <div><dt>Created</dt><dd>{formatDate(r.created_at)}</dd></div>
+          <div><dt>Last updated</dt><dd>{formatDate(r.updated_at)}</dd></div>
+          <div><dt>Open issues</dt><dd>{r.open_issues_count}</dd></div>
+        </dl>
+
+        {r.topics?.length > 0 && (
+          <ul className="tech topics">
+            {r.topics.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        )}
+
         <div className="detail-links">
-          {project.live && (
-            <a href={project.live} className="button primary" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-          )}
-          {project.code && (
-            <a href={project.code} className="button secondary" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-          )}
-          {!project.live && !project.code && <p className="note">Links coming soon.</p>}
+          <a href={r.html_url} className="button secondary" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          {live && <a href={live} className="button primary" target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
         </div>
       </article>
-      <Link to={`/projects/${next.id}`} className="next-link">
-        Next project: {next.title} →
-      </Link>
+
+      <section className="commits" aria-labelledby="commits-title">
+        <h2 id="commits-title">Last 3 commits</h2>
+        {commits.loading && <Spinner label="Loading commits…" />}
+        {commits.error && (
+          <ErrorBox>{commits.error.status === 409 ? "This repo has no commits yet." : `Couldn't load commits. ${commits.error.message}`}</ErrorBox>
+        )}
+        {commits.data && (
+          <ol className="commit-list">
+            {commits.data.map((c) => (
+              <li key={c.sha}>
+                <a href={c.html_url} target="_blank" rel="noopener noreferrer" className="commit-message">
+                  {c.commit.message.split("\n")[0]}
+                </a>
+                <span className="commit-meta">
+                  <code>{c.sha.slice(0, 7)}</code> · {c.commit.author?.name} · {formatDate(c.commit.author?.date)}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
     </div>
   );
 }

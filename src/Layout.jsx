@@ -5,6 +5,7 @@ const LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
+  { to: "/explorer", label: "Explorer" },
   { to: "/courses", label: "Courses" },
   { to: "/practice", label: "Practice" },
   { to: "/contact", label: "Contact" },
@@ -49,7 +50,7 @@ export default function Layout() {
       <footer className="site-footer">
         <p>Dipika Aryal · Computer Engineering, Gachon University</p>
         <p>
-          Web Programming · Week 13 · React Router ·{" "}
+          Web Programming · Weeks 13–14 · React Router + GitHub API ·{" "}
           <a href="https://fairshare123.github.io/Web_program_week2/" target="_blank" rel="noopener noreferrer">
             My main portfolio
           </a>

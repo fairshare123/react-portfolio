@@ -1,11 +1,23 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
+import ApiExercises from "./ApiExercises";
 
-// Practice Exercises 1–4 from the Week 13 Friday Study Guide
+// Same-page jump (a plain #link would clash with HashRouter's # routes)
+function jump(event, id) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+// Practice Exercises 1–4 from the Week 13 Friday and Week 14 Monday Study Guides
 export default function Practice() {
   return (
     <div className="page narrow">
-      <p className="eyebrow">Study Guide · Week 13 Friday</p>
       <h1 className="page-title">Practice Exercises</h1>
+      <nav className="try-links" aria-label="Jump to a week">
+        <a href="#week13-practice" onClick={(e) => jump(e, "week13-practice")}>Week 13 · React Router</a>
+        <a href="#week14-practice" onClick={(e) => jump(e, "week14-practice")}>Week 14 · API Integration</a>
+      </nav>
+
+      <h2 className="week-heading" id="week13-practice">Week 13 Friday · React Router</h2>
 
       <section className="exercise">
         <h2>Exercise 1: Link vs a href</h2>
@@ -55,6 +67,9 @@ export default function Practice() {
           This page uses one too, for the Exercise 2 example.
         </p>
       </section>
+
+      <h2 className="week-heading" id="week14-practice">Week 14 Monday · API Integration</h2>
+      <ApiExercises />
     </div>
   );
 }

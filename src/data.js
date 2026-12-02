@@ -1,6 +1,9 @@
 // All my projects live here (not hardcoded in the JSX).
 // Every page reads from this one list.
 
+export const GITHUB_USER = "fairshare123";
+export const GITHUB_API = "https://api.github.com";
+
 const SITE = "https://fairshare123.github.io";
 const CODE = "https://github.com/fairshare123";
 
@@ -124,3 +127,15 @@ export const courses = [
   { id: 4, title: "Data Structures", instructor: "Dr. Park", credits: 3, summary: "Lists, stacks, queues, trees, graphs and how to choose between them." },
   { id: 5, title: "Operating Systems", instructor: "Dr. Choi", credits: 3, summary: "Processes, threads, memory management and file systems." },
 ];
+
+// My own short notes for repos, shown when a repo has no description on GitHub
+export const repoNotes = {
+  FairShare: "A group expense-splitting app: split costs, see who owes whom, and record settlements.",
+  "Web_program_week2": "My main Web Programming portfolio with every weekly assignment from Week 2 onward.",
+  "react-portfolio": "This site: my portfolio as a React app with React Router and live GitHub data.",
+  "student-profile-editor": "Week 13 React forms: a profile editor with validation, photo preview and skill tags.",
+  "weather-dashboard": "Week 12 live weather with useEffect and the Open-Meteo API.",
+  "shopping-cart": "Week 12 React shopping cart with quantities and a live total.",
+  "portfolio-gallery": "Week 11 React components with a technology filter.",
+  "webpro-book-search": "Week 9 book search using the Open Library API.",
+};

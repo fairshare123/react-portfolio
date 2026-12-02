@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { projects, about } from "../data";
+import { projects } from "../data";
 
 export default function Home() {
   // Stats are counted from data.js, so they update by themselves
@@ -13,8 +13,8 @@ export default function Home() {
           Hi, I'm Dipika. <br />I build <em>simple, useful</em> websites.
         </h1>
         <p className="lead">
-          This is my portfolio rebuilt as a React single-page app with React Router.
-          Every page here loads without a full page refresh.
+          This is my portfolio as a React single-page app. Pages switch without reloading,
+          and my Projects and About pages load live data from the GitHub API.
         </p>
         <div className="hero-buttons">
           <Link to="/projects" className="button primary">See my projects</Link>
@@ -38,21 +38,21 @@ export default function Home() {
       </ul>
 
       <section className="home-links">
+        <Link to="/explorer" className="home-card">
+          <span className="eyebrow">Week 14 · Practice Challenge</span>
+          <strong>GitHub Repo Explorer →</strong>
+          <span>Look up anyone's GitHub repos.</span>
+        </Link>
         <Link to="/courses" className="home-card">
-          <span className="eyebrow">Practice Challenge</span>
+          <span className="eyebrow">Week 13 · Practice Challenge</span>
           <strong>Course Catalog →</strong>
           <span>5 courses, each with its own detail page.</span>
         </Link>
         <Link to="/practice" className="home-card">
-          <span className="eyebrow">Practice Exercises 1–4</span>
-          <strong>React Router practice →</strong>
-          <span>Link vs a, useParams, navigate and Outlet.</span>
+          <span className="eyebrow">Weeks 13–14 · Exercises 1–4</span>
+          <strong>Practice exercises →</strong>
+          <span>React Router and API integration answers with live demos.</span>
         </Link>
-        <a href={about.github} className="home-card" target="_blank" rel="noopener noreferrer">
-          <span className="eyebrow">GitHub</span>
-          <strong>fairshare123 ↗</strong>
-          <span>All my code for this course.</span>
-        </a>
       </section>
     </div>
   );

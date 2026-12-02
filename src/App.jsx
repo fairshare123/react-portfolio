@@ -6,6 +6,7 @@ import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import Contact from "./pages/Contact";
 import ContactThanks from "./pages/ContactThanks";
+import Explorer from "./pages/Explorer";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import Practice from "./pages/Practice";
@@ -21,11 +22,14 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/projects/:name" element={<ProjectDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/contact/thanks" element={<ContactThanks />} />
 
-        {/* Practice Challenge: course catalog */}
+        {/* Week 14 Practice Challenge: GitHub repo explorer */}
+        <Route path="/explorer" element={<Explorer />} />
+
+        {/* Week 13 Practice Challenge: course catalog */}
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:id" element={<CourseDetail />} />
 
