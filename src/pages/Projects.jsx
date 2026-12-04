@@ -4,21 +4,24 @@ import { useFetch } from "../hooks/useFetch";
 import { GITHUB_API, GITHUB_USER, repoNotes } from "../data";
 import { ErrorBox, LanguageBadge, Spinner, formatDate } from "../components";
 
-const REPOS_URL = `${GITHUB_API}/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+// As in the slide: my 10 most recently updated repos
+export const REPOS_URL = `${GITHUB_API}/users/${GITHUB_USER}/repos?sort=updated&per_page=10`;
+
+// Filter buttons from the slide: Show all | JavaScript | CSS | Python
+const LANGUAGES = ["All", "JavaScript", "CSS", "Python"];
 
 export default function Projects() {
   const { data: repos, loading, error } = useFetch(REPOS_URL);
   const [language, setLanguage] = useState("All");
 
-  // Filter buttons come from the languages my repos actually use
-  const languages = repos ? ["All", ...new Set(repos.map((r) => r.language).filter(Boolean))] : ["All"];
+  // useState + .filter on the repos array
   const shown = !repos ? [] : language === "All" ? repos : repos.filter((r) => r.language === language);
 
   return (
     <div className="page">
       <h1 className="page-title">Projects</h1>
       <p className="lead">
-        Loaded live from my GitHub account <strong>@{GITHUB_USER}</strong>, newest first. Open a card for details and recent commits.
+        My 10 most recently updated repos, loaded live from my GitHub account <strong>@{GITHUB_USER}</strong>. Open a card for details and recent commits.
       </p>
 
       {loading && <Spinner label="Loading my repos from GitHub…" />}
@@ -27,15 +30,16 @@ export default function Projects() {
       {repos && (
         <>
           <div className="filters" role="group" aria-label="Filter by language">
-            {languages.map((lang) => (
+            {LANGUAGES.map((lang) => (
               <button key={lang} type="button" aria-pressed={language === lang} onClick={() => setLanguage(lang)}>
-                {lang}
+                {lang === "All" ? "Show all" : lang}
               </button>
             ))}
           </div>
           <p className="result-count" aria-live="polite">
             Showing {shown.length} of {repos.length} repos
           </p>
+          {shown.length === 0 && <p className="note">None of my 10 newest repos use {language} yet.</p>}
 
           <ul className="project-grid">
             {shown.map((repo) => {

@@ -15,7 +15,7 @@ const REPOS = [
 const USER = { login: "fairshare123", name: "Dipika Aryal", avatar_url: "https://avatars.example/u.png", bio: null,
   followers: 3, following: 4, public_repos: 12, html_url: "https://github.com/fairshare123" };
 const REPO = { ...REPOS[0], created_at: "2026-12-01T00:00:00Z", open_issues_count: 0 };
-const COMMITS = [1, 2, 3].map((n) => ({
+const COMMITS = [1, 2, 3, 4, 5].map((n) => ({
   sha: `abc${n}def0000`, html_url: `https://github.com/c/${n}`,
   commit: { message: `Commit number ${n}\n\nmore text`, author: { name: "Dipika", date: "2026-12-02T03:00:00Z" } },
 }));
@@ -55,9 +55,14 @@ test("projects load from GitHub and filter by language", async () => {
   // has_pages → live demo link; FairShare has no Pages site, so 2 links for 3 repos
   expect(screen.getAllByRole("link", { name: "Live demo ↗" })).toHaveLength(2);
 
-  fireEvent.click(screen.getByRole("button", { name: "HTML" }));
-  expect(screen.getByText("Showing 1 of 3 repos")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Web_program_week2" })).toBeInTheDocument();
+  // the four filter buttons from the slide
+  ["Show all", "JavaScript", "CSS", "Python"].forEach((name) => expect(screen.getByRole("button", { name })).toBeInTheDocument());
+  fireEvent.click(screen.getByRole("button", { name: "JavaScript" }));
+  expect(screen.getByText("Showing 2 of 3 repos")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Python" }));
+  expect(screen.getByText("None of my 10 newest repos use Python yet.")).toBeInTheDocument();
+  // the request asks for 10 repos, sorted by last update
+  expect(global.fetch.mock.calls.some(([url]) => url.includes("/repos?sort=updated&per_page=10"))).toBe(true);
 });
 
 test("rate limit shows a friendly error", async () => {
@@ -70,8 +75,10 @@ test("/projects/:name shows repo info and the last 3 commits", async () => {
   mockGitHub();
   renderAt("/projects/weather-dashboard");
   expect(await screen.findByRole("heading", { level: 1, name: "weather-dashboard" })).toBeInTheDocument();
-  const commits = await screen.findAllByText(/^Commit number/);
-  expect(commits).toHaveLength(3);
+  expect(await screen.findAllByText(/^Commit number/)).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: "Show the last 5 commits" }));
+  expect(screen.getAllByText(/^Commit number/)).toHaveLength(5);
+  expect(screen.getByRole("heading", { name: "Last 5 commits" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Live demo ↗" })).toHaveAttribute("href", "https://fairshare123.github.io/weather-dashboard/");
 });
 
@@ -125,4 +132,25 @@ test("Week 13 pages still work: nav, contact, courses, 404", () => {
   expect(screen.getByRole("link", { name: "Courses" })).toHaveClass("active");
   fireEvent.click(screen.getByText("Database Systems"));
   expect(screen.getByText("Dr. Kim")).toBeInTheDocument();
+});
+
+test("home shows live GitHub numbers, my 3 newest projects, and my student ID", async () => {
+  mockGitHub();
+  renderAt("/");
+  expect(await screen.findByText("GitHub followers")).toBeInTheDocument();
+  expect(screen.getByText("12")).toBeInTheDocument();
+  const latest = screen.getByRole("region", { name: "Latest projects" });
+  expect(await within(latest).findAllByRole("link")).toHaveLength(3);
+  expect(screen.getAllByText(/Student ID 202539456/).length).toBeGreaterThanOrEqual(2);
+});
+
+test("Week 14 exercises 1 and 3 have live demos", async () => {
+  mockGitHub();
+  renderAt("/practice");
+  fireEvent.click(screen.getByRole("button", { name: "Call an async callback" }));
+  expect(screen.getByText(/React can't call a Promise/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Call a normal callback" }));
+  expect(screen.getByText(/React can call this as the cleanup/)).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText(/Try JSON.parse/), { target: { value: "{bad json" } });
+  expect(screen.getByText(/^✗/)).toBeInTheDocument();
 });

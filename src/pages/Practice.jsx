@@ -15,6 +15,9 @@ export default function Practice() {
       <nav className="try-links" aria-label="Jump to a week">
         <a href="#week13-practice" onClick={(e) => jump(e, "week13-practice")}>Week 13 · React Router</a>
         <a href="#week14-practice" onClick={(e) => jump(e, "week14-practice")}>Week 14 · API Integration</a>
+        {[1, 2, 3, 4].map((n) => (
+          <a key={n} href={`#api-ex${n}`} onClick={(e) => jump(e, `api-ex${n}`)}>Week 14 · Exercise {n}</a>
+        ))}
       </nav>
 
       <h2 className="week-heading" id="week13-practice">Week 13 Friday · React Router</h2>

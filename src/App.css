@@ -686,3 +686,40 @@ button.try-links a { cursor: pointer; }
   .github-card { flex-direction: column; }
   .explorer-form { flex-direction: column; }
 }
+
+/* ---------- Week 14 update: student ID, home stats, more commits ---------- */
+
+.brand-block { display: flex; flex-direction: column; line-height: 1.15; }
+
+.student-id { color: var(--muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3px; }
+
+.stat-avatar { display: flex; align-items: center; gap: 12px; }
+
+.stat-avatar img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--mint); }
+
+.stat-avatar span { color: var(--ink) !important; font-weight: 700 !important; }
+
+.page .section-title { margin: 0 0 14px; font-size: 1.4rem; }
+
+.project-card h3 { margin: 0; font-size: 1.25rem; font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+
+.home-links { margin-top: 40px; }
+
+.more-commits { margin-top: 12px; }
+
+.exercise .button.small { margin: 0 8px 8px 0; }
+
+.result-table { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--mint-soft); }
+
+.result-table dt { color: var(--muted); }
+
+.result-table dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+.json-try textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+}

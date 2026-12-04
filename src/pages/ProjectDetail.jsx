@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch";
 import { GITHUB_API, GITHUB_USER, repoNotes } from "../data";
@@ -10,7 +11,9 @@ export default function ProjectDetail() {
 
   const repoUrl = `${GITHUB_API}/repos/${GITHUB_USER}/${name}`;
   const repo = useFetch(repoUrl);
-  const commits = useFetch(`${repoUrl}/commits?per_page=3`);
+  // Fetch 5 commits once; show 3 (homework) or 5 (code challenge)
+  const commits = useFetch(`${repoUrl}/commits?per_page=5`);
+  const [showCount, setShowCount] = useState(3);
 
   function goBack() {
     if (location.key === "default") navigate("/projects");
@@ -66,14 +69,14 @@ export default function ProjectDetail() {
       </article>
 
       <section className="commits" aria-labelledby="commits-title">
-        <h2 id="commits-title">Last 3 commits</h2>
+        <h2 id="commits-title">Last {showCount} commits</h2>
         {commits.loading && <Spinner label="Loading commits…" />}
         {commits.error && (
           <ErrorBox>{commits.error.status === 409 ? "This repo has no commits yet." : `Couldn't load commits. ${commits.error.message}`}</ErrorBox>
         )}
         {commits.data && (
           <ol className="commit-list">
-            {commits.data.map((c) => (
+            {commits.data.slice(0, showCount).map((c) => (
               <li key={c.sha}>
                 <a href={c.html_url} target="_blank" rel="noopener noreferrer" className="commit-message">
                   {c.commit.message.split("\n")[0]}
@@ -84,6 +87,11 @@ export default function ProjectDetail() {
               </li>
             ))}
           </ol>
+        )}
+        {commits.data && commits.data.length > 3 && (
+          <button type="button" className="button secondary small more-commits" onClick={() => setShowCount(showCount === 3 ? 5 : 3)}>
+            {showCount === 3 ? "Show the last 5 commits" : "Show only the last 3"}
+          </button>
         )}
       </section>
     </div>

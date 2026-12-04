@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# Dipika Aryal · React Portfolio (Weeks 13–14)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Student:** Dipika Aryal · **Student ID:** 202539456 · Computer Engineering, Gachon University
+**Course:** Web Programming (K0126_002)
 
-## Available Scripts
+**Live site:** https://fairshare123.github.io/react-portfolio/
 
-In the project directory, you can run:
+My portfolio as a React single-page app. Week 13 Friday added React Router. Week 14 Monday connected it to the GitHub REST API, so my projects and profile load live.
 
-### `npm start`
+Built with Create React App, React 19 and React Router v6, and deployed to GitHub Pages with `gh-pages`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Pages
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Route | What it shows | API request |
+| --- | --- | --- |
+| `#/` | Home: my GitHub avatar, followers and public repos, plus my 3 most recently updated projects | `/users/fairshare123`, `/users/fairshare123/repos?sort=updated&per_page=10` |
+| `#/projects` | My 10 most recently updated repos as cards: name, description, language badge, stars, forks, topics, GitHub link and live demo link. Filter buttons: **Show all · JavaScript · CSS · Python** (`useState` + `.filter`) | `/users/fairshare123/repos?sort=updated&per_page=10` |
+| `#/projects/:name` | One repo: description, language, stars, forks, dates, open issues, topics, links, and the **last 3 commits**, with a button to show the last 5 | `/repos/fairshare123/{name}`, `/repos/fairshare123/{name}/commits?per_page=5` |
+| `#/about` | My bio, education and skills, plus my GitHub profile: avatar, bio, followers, following and public repos | `/users/fairshare123` |
+| `#/explorer` | **Week 14 Practice Challenge:** search any GitHub username. Spinner while loading, a clear 404 message, repo cards that open on GitHub, and a language filter dropdown (bonus) | `/users/{username}/repos?per_page=10&sort=updated` |
+| `#/practice` | Practice Exercises 1–4 for Week 13 (React Router) and Week 14 (API integration). Each Week 14 exercise has the answer, the code and a live demo | JSONPlaceholder `/posts/1` |
+| `#/courses`, `#/courses/:id` | **Week 13 Practice Challenge:** a course catalog with 5 courses | – |
+| `#/contact` | Controlled contact form. It validates, logs to the console, then goes to a thank-you page with `replace: true` | – |
+| anything else | A 404 page. An unknown repo or course name shows a "not found" message | – |
 
-### `npm test`
+## The `useFetch` hook
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`src/hooks/useFetch.js` is used by every page that loads data:
 
-### `npm run build`
+```js
+const { data, loading, error } = useFetch(url);
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Fetches inside `useEffect` whenever `url` changes. Passing `null` fetches nothing.
+- Cancels the request with an `AbortController` in the cleanup, so an old, slow answer never replaces a newer one.
+- `fetch` doesn't throw on a 404, so it checks `res.ok` and turns problems into clear messages: not found, no internet, and GitHub's rate limit (60 requests an hour without logging in).
+- Remembers answers it already has, so going back to a page doesn't ask GitHub again.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Why the links have a `#`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+GitHub Pages can't send every URL back to `index.html`, so refreshing `/projects/weather-dashboard` would show GitHub's 404 page. `HashRouter` keeps the route after the `#` (`#/projects/weather-dashboard`), so every page can be refreshed or shared.
 
-### `npm run eject`
+## Run it on your computer
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```sh
+npm install
+npm start        # development server
+npm test         # automatic tests (GitHub answers are faked, so no internet needed)
+npm run deploy   # build and publish to GitHub Pages
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Also on my personal site
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Each class has a task page with every part listed, and the exercises running live:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Week 13 Friday: https://fairshare123.github.io/Web_program_week2/Week13/Friday.html
+- Week 14 Monday: https://fairshare123.github.io/Web_program_week2/Week14/Monday.html

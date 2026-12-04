@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { STUDENT } from "./data";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -26,9 +27,12 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="site-header">
-        <NavLink to="/" className="brand" end>
-          Dipika <em>Aryal</em>
-        </NavLink>
+        <div className="brand-block">
+          <NavLink to="/" className="brand" end>
+            Dipika <em>Aryal</em>
+          </NavLink>
+          <span className="student-id">Student ID {STUDENT.id}</span>
+        </div>
         <nav aria-label="Main">
           <ul className="nav-links">
             {LINKS.map((link) => (
@@ -48,7 +52,7 @@ export default function Layout() {
       </main>
 
       <footer className="site-footer">
-        <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+        <p>{STUDENT.name} · Student ID {STUDENT.id} · Computer Engineering, Gachon University</p>
         <p>
           Web Programming · Weeks 13–14 · React Router + GitHub API ·{" "}
           <a href="https://fairshare123.github.io/Web_program_week2/" target="_blank" rel="noopener noreferrer">

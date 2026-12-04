@@ -1,6 +1,9 @@
 // All my projects live here (not hardcoded in the JSX).
 // Every page reads from this one list.
 
+// Shown in the header and footer of every page
+export const STUDENT = { name: "Dipika Aryal", id: "202539456" };
+
 export const GITHUB_USER = "fairshare123";
 export const GITHUB_API = "https://api.github.com";
 
